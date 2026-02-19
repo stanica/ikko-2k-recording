@@ -1,0 +1,6 @@
+id=camera_4k_unlock
+name=Camera 4K Video Unlock
+version=v1.0
+versionCode=1
+author=ikko-research
+description=Enables 4K (3840x2160) video recording on the iKKO MindOne by adding the missing 2160p CamcorderProfile and raising encoder resolution caps.
