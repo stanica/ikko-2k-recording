@@ -1,10 +1,14 @@
-# Enable 4K and QHD Video Recording on the iKKO MindOne
+# Enable QHD (2K) Video Recording on the iKKO MindOne
 
-Magisk module that enables higher resolution video recording on the iKKO MindOne by adding missing CamcorderProfile entries and raising encoder resolution caps.
+Magisk module that enables QHD (2560x1440) video recording on the iKKO MindOne by adding the missing QHD CamcorderProfile to `media_profiles_V1_0.xml`.
 
 ## Problem
 
-The iKKO MindOne has a 50MP Sony IMX766 sensor. The camera HAL fully supports 4K (3840x2160) video output, but the vendor never added a 2160p CamcorderProfile to `media_profiles_V1_0.xml`, so the stock camera app only offers up to 1080p.
+The iKKO MindOne has a 50MP Sony IMX766 sensor capable of high-resolution output, but the vendor only included CamcorderProfiles up to 1080p. The stock SXSCamera app reads available profiles from `media_profiles_V1_0.xml` to populate the video resolution picker, so the maximum selectable resolution is 1080p.
+
+## Hardware Limits
+
+The MediaTek MT6789 hardware video encoders (both H.264 and HEVC) cap at **2560x1440**. 4K (3840x2160) encoding is not possible on this SoC despite the sensor supporting 4K output.
 
 ## What This Module Does
 
@@ -12,24 +16,30 @@ Overlays `/vendor/etc/media_profiles_V1_0.xml` with a modified version that adds
 
 | Profile | Resolution | Aspect Ratio | Bitrate |
 |---------|-----------|-------------|---------|
-| **2160p** | 3840x2160 | 16:9 | 42 Mbps |
-| **qhd** | 2560x1440 | 16:9 | 30 Mbps |
-| **4kdci** | 4096x2304 | 16:9 | 48 Mbps |
+| **QHD** | 2560x1440 | 16:9 | 30 Mbps |
 
-Plus corresponding timelapse profiles, and raises VideoEncoderCap limits for H.264 and HEVC from 1920x1080 to 4096x2304.
+And raises VideoEncoderCap limits for H.264 and HEVC from 1920x1080 to 2560x1440.
 
-## Known Issues
+## Important: Clear Camera Data After Install
 
-The stock SXSCamera app may freeze when selecting 4K because it tries to set preview, recording, and snapshot surfaces all at 3840x2160 simultaneously, which exceeds the MediaTek camera HAL's stream combination limits. Third-party camera apps (Open Camera, etc.) handle this correctly by using a smaller preview surface.
+After installing and rebooting, you **must** clear the camera app's data to reset the cached video size preference:
+
+```
+adb shell pm clear com.android.camera
+```
+
+Otherwise the app may try to use a previously-saved resolution that doesn't work.
 
 ## Install
 
-1. Download `camera_4k_unlock.zip` from [Releases](../../releases)
-2. Install via Magisk app or `magisk --install-module camera_4k_unlock.zip`
+1. Download the zip from [Releases](../../releases)
+2. Install via Magisk app or `adb push module.zip /data/local/tmp && adb shell su -c 'magisk --install-module /data/local/tmp/module.zip'`
 3. Reboot
+4. Clear camera data: `adb shell pm clear com.android.camera`
+5. Open camera, switch to video mode, select QHD resolution
 
 ## Tested On
 
 - iKKO MindOne firmware v2.112.5.92(1204)
 - Android 15 (SDK 35)
-- Magisk 30.6
+- Magisk 28.1
