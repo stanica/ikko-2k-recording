@@ -1,6 +1,6 @@
 id=camera_2k_unlock
 name=Camera 2K/QHD Video Unlock
-version=v2.0
-versionCode=2
+version=v2.1
+versionCode=3
 author=orville
-description=Enables QHD (2560x1440) video recording on the iKKO MindOne by adding the missing QHD CamcorderProfile. Hardware encoder max is 2560x1440.
+description=Enables QHD (2560x1440) video recording on both rear and flipped/front cameras on the iKKO MindOne, including QUALITY_HIGH. Hardware encoder max is 2560x1440.

@@ -12,13 +12,15 @@ The MediaTek MT6789 hardware video encoders (both H.264 and HEVC) cap at **2560x
 
 ## What This Module Does
 
-Overlays `/vendor/etc/media_profiles_V1_0.xml` with a modified version that adds:
+Overlays `/vendor/etc/media_profiles_V1_0.xml` with a modified version that enables QHD on both the **rear (`cameraId="0"`)** and **flipped/front (`cameraId="1"`)** cameras:
 
-| Profile | Resolution | Aspect Ratio | Bitrate |
-|---------|-----------|-------------|---------|
-| **QHD** | 2560x1440 | 16:9 | 30 Mbps |
+| Profile | Cameras | Resolution | Aspect Ratio | Bitrate |
+|---------|---------|-----------|-------------|---------|
+| **QHD** (`qhd` / `timelapseqhd`) | Rear (`0`) & Front (`1`) | 2560x1440 | 16:9 | 30 Mbps |
+| **High** (`high`) | Rear (`0`) & Front (`1`) | 2560x1440 | 16:9 | 30 Mbps |
 
-And raises VideoEncoderCap limits for H.264 and HEVC from 1920x1080 to 2560x1440.
+- Raises `VideoEncoderCap` limits for H.264 and HEVC from `1920x1080` to `2560x1440`.
+- Updating `quality="high"` (`CamcorderProfile.QUALITY_HIGH`) to `2560x1440` also enables 2K recording in third-party apps (such as RaceChrono) that offer a **High** quality setting instead of an explicit QHD/1440p option.
 
 ## Important: Clear Camera Data After Install
 
@@ -40,6 +42,5 @@ Otherwise the app may try to use a previously-saved resolution that doesn't work
 
 ## Tested On
 
-- iKKO MindOne firmware v2.112.5.92(1204)
-- Android 15 (SDK 35)
-- Magisk 28.1
+- iKKO MindOne firmware v2.112.5.92(1204) / Android 15 (SDK 35) / Magisk 28.1
+- iKKO MindOne firmware `MSD01_MindOne_iKKO_V14_20260905` / Android 15 (SDK 35) / Magisk 31.1
